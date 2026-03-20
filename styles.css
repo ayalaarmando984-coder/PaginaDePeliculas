@@ -1,0 +1,494 @@
+/* =============================================
+   CineScope — Hoja de Estilos Principal
+   Tema: Cinematográfico oscuro con acentos dorados
+   ============================================= */
+
+/* --- Variables globales de color y tipografía --- */
+:root {
+  --bg-dark:      #0a0a0f;
+  --bg-card:      #13131c;
+  --bg-nav:       #0d0d16ee;
+  --accent:       #e8b84b;       /* dorado cine */
+  --accent-dim:   #a07820;
+  --text-primary: #f0ece4;
+  --text-muted:   #7a7585;
+  --red:          #c0392b;
+  --radius:       10px;
+  --transition:   0.3s ease;
+}
+
+/* --- Reset básico --- */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background-color: var(--bg-dark);
+  color: var(--text-primary);
+  font-family: 'Lato', sans-serif;
+  font-weight: 300;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ---- NAVBAR ---- */
+#navbar {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  background: var(--bg-nav);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid #ffffff0f;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 2.5rem;
+  height: 64px;
+}
+
+.nav-logo {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 2rem;
+  color: var(--accent);
+  letter-spacing: 3px;
+  cursor: pointer;
+}
+
+.nav-logo span { color: var(--text-primary); }
+
+.nav-links {
+  display: flex;
+  gap: 0.25rem;
+  list-style: none;
+}
+
+.nav-links li a {
+  display: block;
+  padding: 0.45rem 1.1rem;
+  color: var(--text-muted);
+  text-decoration: none;
+  font-size: 0.85rem;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  border-radius: 6px;
+  transition: color var(--transition), background var(--transition);
+}
+
+.nav-links li a:hover,
+.nav-links li a.active {
+  color: var(--accent);
+  background: #e8b84b11;
+}
+
+/* ---- MAIN ---- */
+#app {
+  padding-top: 64px;
+  min-height: 100vh;
+}
+
+/* ---- HERO ---- */
+.hero {
+  position: relative;
+  height: 88vh;
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+}
+
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center top;
+  filter: brightness(0.45) saturate(0.8);
+  transform: scale(1.04);
+  transition: opacity 0.6s ease;
+}
+
+.hero-gradient {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    var(--bg-dark) 0%,
+    #0a0a0f88 40%,
+    transparent 70%
+  );
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  padding: 0 4rem 4rem;
+  max-width: 700px;
+  animation: fadeUp 0.7s ease both;
+}
+
+.hero-badge {
+  display: inline-block;
+  background: var(--accent);
+  color: #000;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  padding: 0.3rem 0.8rem;
+  border-radius: 4px;
+  margin-bottom: 1rem;
+}
+
+.hero-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(3rem, 7vw, 5.5rem);
+  line-height: 0.95;
+  letter-spacing: 2px;
+  margin-bottom: 1.1rem;
+  text-shadow: 0 4px 30px #00000099;
+}
+
+.hero-meta {
+  display: flex;
+  gap: 1.2rem;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  margin-bottom: 1.2rem;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.hero-meta .rating { color: var(--accent); font-weight: 700; }
+.hero-meta .genre-tag {
+  background: #ffffff10;
+  border: 1px solid #ffffff18;
+  border-radius: 4px;
+  padding: 0.15rem 0.55rem;
+}
+
+.hero-desc {
+  font-size: 0.95rem;
+  line-height: 1.7;
+  color: #c8c2b8;
+  margin-bottom: 1.8rem;
+  max-width: 560px;
+}
+
+.hero-buttons { display: flex; gap: 1rem; }
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.8rem;
+  border-radius: 8px;
+  font-size: 0.88rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  cursor: pointer;
+  border: none;
+  transition: transform var(--transition), box-shadow var(--transition), opacity var(--transition);
+}
+
+.btn:hover { transform: translateY(-2px); opacity: 0.92; }
+
+.btn-primary {
+  background: var(--accent);
+  color: #000;
+  box-shadow: 0 4px 20px #e8b84b44;
+}
+
+.btn-ghost {
+  background: #ffffff14;
+  color: var(--text-primary);
+  border: 1px solid #ffffff22;
+}
+
+/* ---- SECCIONES GENERALES ---- */
+.section {
+  padding: 4rem 2.5rem;
+  animation: fadeUp 0.5s ease both;
+}
+
+.section-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 2rem;
+  letter-spacing: 3px;
+  margin-bottom: 0.3rem;
+  color: var(--text-primary);
+}
+
+.section-line {
+  width: 50px;
+  height: 3px;
+  background: var(--accent);
+  border-radius: 2px;
+  margin-bottom: 2rem;
+}
+
+/* ---- GRID DE TARJETAS ---- */
+.movies-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 1.5rem;
+}
+
+.movie-card {
+  background: var(--bg-card);
+  border-radius: var(--radius);
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform var(--transition), box-shadow var(--transition);
+  position: relative;
+  border: 1px solid #ffffff08;
+}
+
+.movie-card:hover {
+  transform: translateY(-6px) scale(1.02);
+  box-shadow: 0 16px 40px #00000066;
+}
+
+.movie-card img {
+  width: 100%;
+  aspect-ratio: 2/3;
+  object-fit: cover;
+  display: block;
+}
+
+.movie-card-body { padding: 0.9rem; }
+
+.movie-card-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.15rem;
+  letter-spacing: 1px;
+  margin-bottom: 0.3rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.movie-card-meta {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.movie-card-rating { color: var(--accent); font-weight: 700; }
+
+.fav-btn {
+  position: absolute;
+  top: 0.6rem; right: 0.6rem;
+  background: #000000aa;
+  border: none;
+  border-radius: 50%;
+  width: 34px; height: 34px;
+  cursor: pointer;
+  font-size: 1.1rem;
+  display: flex; align-items: center; justify-content: center;
+  transition: background var(--transition), transform var(--transition);
+}
+
+.fav-btn:hover { background: #000; transform: scale(1.2); }
+.fav-btn.active { color: var(--red); }
+
+/* ---- GÉNEROS (Map) ---- */
+.genres-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 1rem;
+}
+
+.genre-card {
+  background: var(--bg-card);
+  border: 1px solid #ffffff0a;
+  border-radius: var(--radius);
+  padding: 1.5rem 1rem;
+  text-align: center;
+  cursor: pointer;
+  transition: border-color var(--transition), background var(--transition), transform var(--transition);
+}
+
+.genre-card:hover {
+  border-color: var(--accent);
+  background: #e8b84b0a;
+  transform: translateY(-4px);
+}
+
+.genre-card .icon { font-size: 2rem; margin-bottom: 0.6rem; }
+
+.genre-card .name {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.1rem;
+  letter-spacing: 2px;
+  color: var(--text-primary);
+}
+
+.genre-card .count { font-size: 0.72rem; color: var(--text-muted); margin-top: 0.2rem; }
+
+/* ---- FAVORITOS (Set) ---- */
+.empty-state {
+  text-align: center;
+  padding: 5rem 2rem;
+  color: var(--text-muted);
+}
+
+.empty-state .icon { font-size: 3.5rem; margin-bottom: 1rem; }
+.empty-state p { font-size: 1rem; line-height: 1.7; }
+
+/* ---- BUSCADOR ---- */
+.search-bar-wrap {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 2.5rem;
+}
+
+.search-bar-wrap input {
+  flex: 1;
+  background: var(--bg-card);
+  border: 1px solid #ffffff14;
+  color: var(--text-primary);
+  padding: 0.75rem 1.2rem;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  font-family: 'Lato', sans-serif;
+  outline: none;
+  transition: border-color var(--transition);
+}
+
+.search-bar-wrap input:focus { border-color: var(--accent); }
+.search-bar-wrap input::placeholder { color: var(--text-muted); }
+
+.filter-select {
+  background: var(--bg-card);
+  border: 1px solid #ffffff14;
+  color: var(--text-primary);
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  font-size: 0.88rem;
+  font-family: 'Lato', sans-serif;
+  outline: none;
+  cursor: pointer;
+}
+
+/* ---- MODAL ---- */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: #000000cc;
+  backdrop-filter: blur(6px);
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: fadeIn 0.2s ease;
+  padding: 1rem;
+}
+
+.modal {
+  background: var(--bg-card);
+  border-radius: 14px;
+  width: 100%;
+  max-width: 700px;
+  overflow: hidden;
+  border: 1px solid #ffffff0f;
+  animation: scaleIn 0.25s ease;
+  display: flex;
+  flex-direction: column;
+  max-height: 90vh;
+}
+
+.modal-poster-wrap {
+  position: relative;
+  height: 280px;
+  overflow: hidden;
+}
+
+.modal-poster-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(0.7);
+}
+
+.modal-poster-wrap .modal-title-overlay {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  background: linear-gradient(to top, var(--bg-card), transparent);
+  padding: 2rem 2rem 1.2rem;
+}
+
+.modal-poster-wrap .modal-title-overlay h2 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 2.5rem;
+  letter-spacing: 2px;
+}
+
+.modal-body { padding: 1.5rem 2rem 2rem; overflow-y: auto; }
+
+.modal-meta {
+  display: flex;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  margin-bottom: 1.2rem;
+}
+
+.modal-meta strong { color: var(--accent); font-size: 1rem; }
+.modal-desc { font-size: 0.92rem; line-height: 1.75; color: #c0bab4; margin-bottom: 1.5rem; }
+
+.modal-close {
+  position: absolute;
+  top: 1rem; right: 1rem;
+  background: #000000aa;
+  border: none;
+  color: #fff;
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  font-size: 1.2rem;
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  transition: background var(--transition);
+  z-index: 10;
+}
+
+.modal-close:hover { background: var(--red); }
+
+/* ---- FOOTER ---- */
+#footer {
+  text-align: center;
+  padding: 2rem;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  border-top: 1px solid #ffffff08;
+  letter-spacing: 1px;
+}
+
+/* ---- ANIMACIONES ---- */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.92); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+/* ---- SCROLLBAR ---- */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg-dark); }
+::-webkit-scrollbar-thumb { background: #333; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--accent-dim); }
+
+/* ---- RESPONSIVE ---- */
+@media (max-width: 640px) {
+  .hero-content { padding: 0 1.5rem 3rem; }
+  .section { padding: 3rem 1.2rem; }
+  .nav-links li a { padding: 0.4rem 0.7rem; font-size: 0.75rem; }
+}
